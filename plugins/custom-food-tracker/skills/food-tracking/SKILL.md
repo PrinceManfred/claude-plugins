@@ -43,6 +43,7 @@ Every item can have an optional `meal` and `dish`, which group the day as meal â
 - Make all of a day's corrections in one `update_logged_food` call, and remove a day's items in one `delete_logged_food` call.
 - To change one part of a dish ("less mayo", "no mayo"), update or remove that part by its id. To move an item to another meal or dish, set its `meal` or `dish`; `""` removes it from one, and leaving a field out keeps it as it is.
 - Take item ids from the `log_food` result. For items logged earlier, for example in another conversation, use `list_logged_foods`: it shows the user nothing. Use `get_daily_nutrition_total` only when the user wants to see the day.
+- `list_logged_foods` lists each item with only its calories. With `verbose: true` it adds every item's nutrients and the day's totals, still without showing the user anything. Use it when you need a per-food breakdown, such as "where did today's sodium come from?", and the user doesn't need to see the day.
 - Only delete things when the user asks.
 - If the user gives a whole past day as totals but that day already has entries, ask whether to log the foods instead or clear the day first. Don't clear it unasked.
 
@@ -62,11 +63,11 @@ Every item can have an optional `meal` and `dish`, which group the day as meal â
 
 `log_food`, `update_logged_food`, `delete_logged_food`, `backfill_day_total`, `get_daily_nutrition_total`, `get_daily_nutrition_totals_by_date_range`, `get_average_daily_nutrition_totals_by_date_range` and `get_average_daily_nutrition_totals_by_day_of_week` show their result to the user as an interactive view, with each total against the saved goals. With `verbose` off, which is the default, you get a summary:
 
-- for a single day (and `backfill_day_total`): the calories, the comparison with the goals, and each logged food with its id, enough to fix or remove one;
+- for a single day (and `backfill_day_total`): every recorded nutrient, the comparison with the goals, and each logged food with its id and calories, enough to fix or remove one;
 - for `log_food`, `update_logged_food` and `delete_logged_food`: each food logged, changed or removed with its id, what they add up to, the day so far and its comparison with the goals;
 - for a date range: every average, the comparison with the goals, and the highest and lowest days.
 
-Set `verbose: true` only when a detailed analysis the user asked for needs more than that, such as comparing specific days, finding patterns across days, or breaking a day down by food or nutrient. Never set it just to show or restate the data.
+Set `verbose: true` only when a detailed analysis the user asked for needs more than that, such as comparing specific days, finding patterns across days, or breaking a day down by food or nutrient. With it you get all of the data, including every logged food's nutrients, not just its calories. Never set it just to show or restate the data. If the user wants the breakdown but not the view, use `list_logged_foods` with `verbose: true` instead.
 
 `get_custom_food` and `get_logged_food` show the user a Nutrition Facts label of the one food. They have no summary or `verbose`.
 
