@@ -21,7 +21,7 @@ The scripts in `scripts/` do the image work. Your job is to pick each page's cor
 pip install --break-system-packages opencv-python-headless numpy img2pdf
 ```
 
-Copy each photo into its own working folder. Run every script with `python3 -I`, with paths given as arguments.
+The `scripts/` folder is inside this skill's own folder, the base directory you were given when the skill loaded, not in your working folder. Run each script by that full path, for example `python3 -I "<skill base directory>/scripts/clean_page.py" ...`. Copy each photo into its own working folder, and give all file paths as arguments.
 
 ## Steps
 

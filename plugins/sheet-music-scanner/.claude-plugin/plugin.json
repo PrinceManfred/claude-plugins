@@ -1,7 +1,7 @@
 {
   "name": "sheet-music-scanner",
   "displayName": "Sheet Music Scanner",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Turn photos or scans of sheet music into a clean, straightened, tightly cropped PDF sized for your tablet.",
   "author": {
     "name": "PrinceManfred",
