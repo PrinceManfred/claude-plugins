@@ -11,3 +11,4 @@ A plugin marketplace for Claude.
 | Plugin | What it does |
 | - | - |
 | [custom-food-tracker](plugins/custom-food-tracker) | Log what you eat, save custom foods, and track daily nutrition against your goals |
+| [sheet-music-scanner](plugins/sheet-music-scanner) | Turn photos or scans of sheet music into a clean, straightened PDF sized for your tablet |

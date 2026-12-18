@@ -10,6 +10,11 @@
       "name": "custom-food-tracker",
       "source": "./plugins/custom-food-tracker",
       "description": "Log what you eat, save custom foods, and track daily nutrition against your goals"
+    },
+    {
+      "name": "sheet-music-scanner",
+      "source": "./plugins/sheet-music-scanner",
+      "description": "Turn photos or scans of sheet music into a clean, straightened, tightly cropped PDF sized for your tablet"
     }
   ]
 }
